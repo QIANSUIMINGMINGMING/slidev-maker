@@ -1,0 +1,30 @@
+# Default Slidev Maker Template
+# This file defines the default configuration and slide structure
+
+config:
+  theme: seriph
+  title: "Untitled Presentation"
+  class: text-center
+  drawings:
+    persist: false
+  transition: slide-left
+  mdc: true
+
+slides:
+  - type: cover
+    title: "Your Presentation Title"
+    subtitle: "A subtitle or description"
+
+  - type: section
+    title: "Section 1"
+
+  - type: content
+    title: "Main Point"
+    bullets:
+      - "First supporting point"
+      - "Second supporting point"
+      - "Third supporting point"
+
+  - type: end
+    title: "Thank You!"
+    subtitle: "Questions?"

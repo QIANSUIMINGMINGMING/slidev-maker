@@ -1,0 +1,62 @@
+{
+  "config": {
+    "theme": "seriph",
+    "title": "API Design Best Practices"
+  },
+  "slides": [
+    {
+      "layout": "cover",
+      "title": "API Design Best Practices",
+      "content": "Building APIs that developers love"
+    },
+    {
+      "layout": "section",
+      "title": "RESTful Principles"
+    },
+    {
+      "layout": "default",
+      "title": "Resource-Based URLs",
+      "bullets": [
+        "Use nouns, not verbs: /users not /getUsers",
+        "Use plural names: /users not /user",
+        "Nest resources: /users/123/orders",
+        "Keep URLs simple and predictable"
+      ]
+    },
+    {
+      "layout": "default",
+      "title": "HTTP Methods",
+      "bullets": [
+        "GET - Retrieve resources",
+        "POST - Create new resources",
+        "PUT - Update entire resources",
+        "PATCH - Partial updates",
+        "DELETE - Remove resources"
+      ]
+    },
+    {
+      "layout": "default",
+      "title": "Example: User API",
+      "code": {
+        "language": "http",
+        "content": "// Get all users\nGET /api/users\n\n// Get specific user\nGET /api/users/:id\n\n// Create user\nPOST /api/users\n\n// Update user\nPUT /api/users/:id"
+      }
+    },
+    {
+      "layout": "default",
+      "title": "Error Handling",
+      "bullets": [
+        "Use appropriate HTTP status codes",
+        "Return consistent error format",
+        "Include helpful error messages",
+        "Document all error responses"
+      ],
+      "notes": "Emphasize the importance of consistent error handling for good developer experience"
+    },
+    {
+      "layout": "center",
+      "title": "Questions?",
+      "content": "Thank you for attending!"
+    }
+  ]
+}

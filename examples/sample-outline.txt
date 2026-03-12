@@ -1,0 +1,31 @@
+# Introduction to TypeScript
+
+Why TypeScript?
+  - Type safety catches errors at compile time
+  - Better IDE support with autocomplete
+  - Improved code documentation
+  - Easier refactoring
+
+Getting Started
+  - Install TypeScript: npm install -g typescript
+  - Create tsconfig.json
+  - Write your first .ts file
+  - Compile with tsc
+
+Basic Types
+  - Primitive types: string, number, boolean
+  - Arrays and tuples
+  - Objects and interfaces
+  - Union and intersection types
+
+Advanced Features
+  - Generics for reusable code
+  - Utility types
+  - Decorators
+  - Module system
+
+Best Practices
+  - Enable strict mode
+  - Use interfaces for object shapes
+  - Avoid any type
+  - Leverage type inference
