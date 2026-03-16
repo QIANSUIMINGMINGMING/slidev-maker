@@ -1,7 +1,13 @@
 node_modules/
 dist/
 output/
+.agent-doc/
+.review-stage/
 *.png
 *.pdf
 *.pptx
 .DS_Store
+review-service/cache/
+review-service/__pycache__/
+review-service/profiles.json
+!docs/assets/*.png

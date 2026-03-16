@@ -1,301 +1,226 @@
 # slidev-maker
 
-CLI tool for generating professional [Slidev](https://sli.dev) presentations from topics, outlines, or structured input. Supports AI-powered generation, SVG diagram creation, and multiple export formats.
+**Vibe Slide Making for [Slidev](https://sli.dev)**.
 
-Built as a [Claude Code](https://docs.anthropic.com/en/docs/claude-code) skill — invoke with `/slidev` in any Claude Code session.
+Generate decks, review them visually, select semantic components, and keep your working terminal on the same page.
 
-## Features
+中文说明见 [README.zh-CN.md](./README.zh-CN.md).
 
-- **Multiple input sources**: Generate from a topic (AI), plain-text outline, or JSON/YAML
-- **AI-powered**: Uses OpenRouter API for slide generation and diagram creation
-- **SVG diagrams**: Direct AI generation or reference-image-based diagram matching
-- **Icon embedding**: Integrated Iconify icons (Material Design, Logos, Carbon, Tabler)
-- **Speaker notes**: Auto-generated on every content slide
-- **Progressive reveals**: `v-click` support for step-by-step disclosure
-- **Rich layouts**: 11 Slidev layouts (cover, section, two-cols, quote, fact, etc.)
-- **Export**: PDF, PNG (all slides), PPTX via Playwright
-- **Live preview**: Dev server with hot reload and presenter mode
+## Why this exists
 
-## Quick Start
+Most slide workflows still split into two disconnected tools:
+
+- a browser page for looking at slides
+- a terminal or agent app for actually changing them
+
+`slidev-maker` combines them into one working surface:
+
+- the center shows the real rendered Slidev page
+- the left side exposes a semantic component tree
+- the right side keeps your terminal, local agent launchers, workspace shortcuts, and SSH targets
+
+That is the core idea behind `Vibe Slide Making`: stay in flow while making slides.
+
+## What it includes
+
+- `CLI generator`: create Slidev decks from topics, outlines, or structured JSON/YAML.
+- `Visual editor`: inspect a rendered Slidev page as a semantic component tree instead of raw HTML.
+- `Real highlight`: selecting a component highlights the real Slidev element in-place.
+- `Work terminal`: keep one shell next to the review page, then jump into local `codex`, local `claude`, or `ssh` from inside that shell.
+- `Local-first deploy`: run on `127.0.0.1` for personal use, or bind to `0.0.0.0` for reverse-proxy deployment.
+
+## Highlight
+
+`Vibe Slide Making` is the project’s main public message:
+
+- see the real slide
+- select the exact semantic block you want to change
+- write one local request
+- continue immediately in the embedded terminal
+
+No browser/terminal ping-pong.
+
+## Screenshot
+
+![Slidev Visual Editor overview](./docs/assets/visual-editor-overview-full.png)
+
+## Quick start
 
 ```bash
-# Clone and install
 git clone https://github.com/QIANSUIMINGMINGMING/slidev-maker.git
 cd slidev-maker
 npm install
-
-# Build
 npm run build
-
-# Install Playwright for export (first time only)
-npx playwright install chromium
-
-# Generate from a topic
-node dist/index.js generate --topic "Docker Basics" --time 15m
-
-# Generate from an outline
-node dist/index.js generate --input examples/sample-outline.txt
-
-# Generate from JSON
-node dist/index.js generate --input examples/sample-slides.json
-
-# Preview live
-npx slidev output/slides.md
-
-# Export to PDF
-npx slidev export output/slides.md --format pdf --output presentation.pdf
-
-# Export all slides as PNG
-npx slidev export output/slides.md --format png --output slides-png
 ```
 
-## CLI Commands
-
-### `generate` — Create slides
+Start the visual editor locally:
 
 ```bash
-# From topic (AI-generated, requires OPENROUTER_API_KEY)
-node dist/index.js generate --topic "Kubernetes Architecture" --time 20m --theme seriph
-
-# From outline file
-node dist/index.js generate --input outline.txt --theme seriph --output ./output
-
-# From JSON/YAML
-node dist/index.js generate --input slides.json
+npm run review:local
+# or
+./review-service/run-local.sh
 ```
 
-**Options:**
-| Flag | Description | Default |
-|------|-------------|---------|
-| `--topic` | Topic for AI generation | — |
-| `--input` | Input file (outline/json/yaml) | — |
-| `--time` | Presentation duration | `10m` |
-| `--theme` | Slidev theme | `seriph` |
-| `--slides` | Number of slides | auto (~2.5 min/slide) |
-| `--output` | Output directory | `./output` |
+Open:
 
-### `export` — Convert to PDF/PNG/PPTX
-
-```bash
-node dist/index.js export --format pdf --input output/slides.md --output talk.pdf
-node dist/index.js export --format png --input output/slides.md --output slides-png
+```text
+http://127.0.0.1:8611/
 ```
 
-### `preview` — Start dev server
+Use the bundled demo deck:
 
-```bash
-node dist/index.js preview --input output/slides.md --port 3030
+```text
+/home/you/path/to/slidev-maker/examples/visual-editor-demo/slides.md
 ```
 
-### `diagram` — Generate SVG diagrams
+## Visual editor workflow
 
-```bash
-# Direct AI generation
-node dist/index.js diagram --description "Microservice architecture" --style architecture
+1. Build a Slidev deck from a local `slides.md`.
+2. Browse the semantic tree in the left panel.
+3. Click a row to single-select and focus a component.
+4. Use checkboxes for multi-selection.
+5. Write the edit request in the instruction box.
+6. Inject the current selection context into the terminal.
+7. Continue in the embedded shell without switching to a separate terminal app.
 
-# With reference image (two-step: Gemini generates reference, then AI matches it)
-node dist/index.js diagram --description "CI/CD pipeline" --reference --slide
+## GitHub status
+
+Current remote:
+
+```text
+https://github.com/QIANSUIMINGMINGMING/slidev-maker
 ```
 
-## Input Formats
+Current state on March 16, 2026:
 
-### Plain-text outline
+- `origin/main` exists and is reachable
+- the remote still points to the initial public release
+- the new visual editor, embedded shell workflow, screenshots, and bilingual docs are local changes not pushed yet
 
+### Work terminal
+
+The visual editor keeps a single embedded shell open beside the Slidev review page. From that shell, you can:
+
+- start local `codex`
+- start local `claude`
+- connect to a remote machine with `ssh`
+- jump to a saved project workspace
+
+Notes:
+
+- the browser is not trying to become a full agent IDE
+- the value is that you can review slides, select semantic components, and keep your terminal workflow in the same page
+- complex TUIs can still render imperfectly because this is not yet a full terminal emulator
+
+### Saved profiles
+
+You can define your own workspaces, launch commands, and SSH targets in:
+
+```text
+review-service/profiles.json
 ```
-# My Presentation
 
-Introduction
-  - What we'll cover
-  - Why it matters
+Start from:
 
-Main Topic
-  - Key point A
-  - Key point B
-  - Code example
-
-Conclusion
-  - Summary
-  - Next steps
+```text
+review-service/profiles.example.json
 ```
 
-### JSON
+The shape is:
 
 ```json
 {
-  "config": { "theme": "seriph", "title": "API Design" },
-  "slides": [
-    { "layout": "cover", "title": "API Design Best Practices" },
-    { "layout": "default", "title": "REST Principles", "bullets": ["Stateless", "Resource-based", "HTTP methods"] },
-    { "layout": "center", "title": "Thank You!" }
-  ]
+  "workspaces": [{ "label": "my-project", "path": "/abs/path/to/project" }],
+  "commands": [{ "label": "Local Codex", "command": "codex --no-alt-screen" }],
+  "ssh_targets": [{ "label": "gpu01", "target": "user@gpu01" }]
 }
 ```
 
-### YAML
+### Command overrides
 
-```yaml
-config:
-  theme: seriph
-  title: API Design
-slides:
-  - layout: cover
-    title: API Design Best Practices
-  - layout: default
-    title: REST Principles
-    bullets:
-      - Stateless
-      - Resource-based
-      - HTTP methods
-```
-
-## Writing Slides Directly
-
-You can also write Slidev markdown directly. This is the most flexible approach:
-
-```markdown
----
-theme: seriph
-title: My Talk
----
-
-# My Talk
-
-Subtitle here
-
----
-
-# Key Points
-
-- Point one
-- Point two
-
-<v-click>
-
-- Revealed on click
-
-</v-click>
-
----
-layout: two-cols
----
-
-# Left Column
-
-Content here
-
-::right::
-
-# Right Column
-
-More content
-
----
-layout: center
----
-
-# Thank You!
-```
-
-### Mermaid diagrams
-
-````markdown
-```mermaid
-flowchart LR
-    A[Input] --> B[Process] --> C[Output]
-```
-````
-
-### Speaker notes
-
-```markdown
-# Slide Title
-
-Content here
-
-<!--
-Speaker notes — visible in presenter mode (/presenter/)
--->
-```
-
-## Claude Code Integration
-
-slidev-maker ships with a Claude Code skill file. To use `/slidev` in your Claude Code sessions:
+You can also change the shell and shortcut commands without changing code:
 
 ```bash
-# Copy the skill to your Claude Code skills directory
-cp skills/slidev.md ~/.claude/skills/slidev.md
+export SLIDEV_EDITOR_CODEX_CMD='codex --no-alt-screen'
+export SLIDEV_EDITOR_CLAUDE_CMD='claude'
+export SLIDEV_EDITOR_SHELL_CMD='/bin/bash -i'
+export SLIDEV_EDITOR_SSH_TEMPLATE='ssh {target}'
+export SLIDEV_EDITOR_PROFILE_PATH='/abs/path/to/profiles.json'
 ```
 
-Then in any Claude Code session:
-```
-/slidev
+## Local and public deployment
+
+Run on localhost:
+
+```bash
+npm run review:local
 ```
 
-The skill guides Claude through:
-1. Gathering requirements (topic, duration, style)
-2. Generating slides with proper structure
-3. Adding speaker notes and progressive reveals
-4. Integrating diagrams
-5. Previewing and exporting
+Run on all interfaces:
+
+```bash
+npm run review:public
+# or
+./review-service/run-public.sh
+```
+
+The Python review service also accepts `HOST` and `PORT`:
+
+```bash
+HOST=127.0.0.1 PORT=8612 python3 review-service/server.py
+```
+
+## CLI generator
+
+Generate slides from a topic:
+
+```bash
+node dist/index.js generate --topic "Kubernetes Architecture" --time 20m --theme seriph
+```
+
+Generate from an outline:
+
+```bash
+node dist/index.js generate --input examples/sample-outline.txt
+```
+
+Preview a deck:
+
+```bash
+npx slidev output/slides.md
+```
+
+Export:
+
+```bash
+npx slidev export output/slides.md --format pdf --output presentation.pdf
+npx slidev export output/slides.md --format png --output slides-png
+```
 
 ## Examples
 
-### Academic paper presentation
+- [examples/visual-editor-demo/slides.md](./examples/visual-editor-demo/slides.md): minimal deck for the visual editor.
+- [examples/paper-to-slides/README.md](./examples/paper-to-slides/README.md): paper-to-deck example.
+- [examples/sample-outline.txt](./examples/sample-outline.txt): outline input example.
+- [examples/sample-slides.json](./examples/sample-slides.json): structured deck example.
 
-See [`examples/paper-to-slides/`](examples/paper-to-slides/) for a complete example of converting a research paper into a slide deck. The example demonstrates:
-- Section dividers with `layout: section`
-- Results tables
-- Two-column comparisons
-- Mermaid flowcharts
-- Speaker notes throughout
+## Repository layout
 
-### Sample outline
-
-See [`examples/sample-outline.txt`](examples/sample-outline.txt) — a TypeScript introduction outline that generates ~8 slides.
-
-### Sample JSON
-
-See [`examples/sample-slides.json`](examples/sample-slides.json) — an API design talk with 7 slides including code blocks.
-
-## Architecture
-
-```
-src/
-├── ai/                # AI integration (OpenRouter)
-│   ├── provider.ts    # AIProvider interface
-│   ├── openrouter.ts  # OpenRouter API client
-│   └── prompts.ts     # Slide generation prompts
-├── cli/
-│   └── commands.ts    # CLI commands (generate, export, preview, diagram)
-├── diagrams/          # SVG & diagram generation
-│   ├── svg-generator.ts  # AI SVG generation
-│   ├── nanobanana.ts     # Reference image generation (Gemini)
-│   └── iconify.ts        # Icon embedding
-├── generators/        # Output generation
-│   ├── markdown.ts    # Slidev markdown formatter
-│   ├── frontmatter.ts # YAML frontmatter builder
-│   └── layouts.ts     # Layout template functions
-├── parsers/           # Input parsing
-│   ├── outline.ts     # Plain text outline parser
-│   └── json.ts        # JSON/YAML parser
-├── types/
-│   └── slides.ts      # TypeScript interfaces
-└── index.ts           # Entry point
+```text
+src/                      CLI generator
+review-service/           semantic visual editor + embedded shell service
+examples/                 demo decks and input samples
+templates/                default generation templates
+skills/                   skill prompt for agent integrations
+docs/assets/              screenshots used in the docs
 ```
 
-## Environment Variables
+## Roadmap
 
-| Variable | Required | Description |
-|----------|----------|-------------|
-| `OPENROUTER_API_KEY` | For AI features | [OpenRouter](https://openrouter.ai/) API key |
-
-AI features (topic generation, diagram generation) require an OpenRouter API key. Outline and JSON/YAML input work without it.
-
-## Requirements
-
-- Node.js >= 18
-- npm
-- Playwright Chromium (for PDF/PNG export, installed via `npx playwright install chromium`)
+- Better semantic grouping for nested diagrams and SVG-heavy slides
+- Native terminal rendering instead of plain PTY text streaming
+- Direct edit write-back from selected component context to `slides.md`
+- Demo site and short video walkthrough
 
 ## License
 

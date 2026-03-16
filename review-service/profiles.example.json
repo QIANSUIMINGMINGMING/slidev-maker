@@ -1,0 +1,32 @@
+{
+  "workspaces": [
+    {
+      "label": "slidev-maker",
+      "path": "/path/to/slidev-maker"
+    },
+    {
+      "label": "my-slide-project",
+      "path": "/path/to/my-slide-project"
+    }
+  ],
+  "commands": [
+    {
+      "label": "Local Codex",
+      "command": "codex --no-alt-screen"
+    },
+    {
+      "label": "Local Claude",
+      "command": "claude"
+    }
+  ],
+  "ssh_targets": [
+    {
+      "label": "gpu01",
+      "target": "user@gpu01"
+    },
+    {
+      "label": "relay",
+      "target": "root@10.20.30.1"
+    }
+  ]
+}
